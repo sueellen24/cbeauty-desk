@@ -277,7 +277,7 @@ const fig=(id,i)=>{const s=byId[id];return s&&s.figures[i]};
 const today=new Date();
 let region=(REG.find(r=>r.id===location.hash.slice(1))||{}).id||'cn';
 try{if(!REG.find(r=>r.id===location.hash.slice(1))){const r=localStorage.getItem('cbrd-region');if(r&&REG.find(x=>x.id===r))region=r}}catch(e){}
-const metaHtml=`<div class="k"><span>데이터 기준일</span><span>${esc(C.asOf)}</span></div><div class="k"><span>수록 자료</span><span>${S.length}건</span></div><div class="k"><span>업데이트</span><span>${esc(C.updateShort)}</span></div><div class="k"><span>공개 범위</span><span>소유자 전용(비공개)</span></div>`;
+const metaHtml=`<div class="k"><span>데이터 기준일</span><span>${esc(C.asOf)}</span></div><div class="k"><span>수록 자료</span><span>${S.length}건</span></div><div class="k"><span>업데이트</span><span>${esc(C.updateShort)}</span></div><div class="k"><span>공개 범위</span><span>${/github\.io$/.test(location.hostname)?'공개 사본 (GitHub Pages)':'소유자 전용 (Claude)'}</span></div>`;
 $('rpMeta').innerHTML=metaHtml;$('sideFoot').innerHTML=`데이터 기준일 ${esc(C.asOf)}<br>${esc(C.updateShort)}`;
 $('regions').innerHTML=REG.map(r=>`<button role="tab" data-r="${r.id}"><span class="ms">public</span>${esc(r.name)}</button>`).join('');
 $('rpRegion').innerHTML=REG.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('');
